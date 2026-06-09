@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es" style="width: 1280px; height: 1461px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Grupos - CUP FICCT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-tertiary-fixed-variant": "#653e00",
+                "outline-variant": "#c3c6d7",
+                "surface-container-high": "#dce9ff",
+                "inverse-on-surface": "#eaf1ff",
+                "surface-variant": "#d3e4fe",
+                "on-tertiary-container": "#ffeedd",
+                "on-surface-variant": "#434655",
+                "secondary": "#712ae2",
+                "inverse-surface": "#213145",
+                "surface-dim": "#cbdbf5",
+                "on-tertiary-fixed": "#2a1700",
+                "background": "#f8f9ff",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#b4c5ff",
+                "on-secondary-container": "#fffbff",
+                "on-secondary": "#ffffff",
+                "on-background": "#0b1c30",
+                "on-error-container": "#93000a",
+                "surface": "#f8f9ff",
+                "surface-container": "#e5eeff",
+                "primary-container": "#2563eb",
+                "secondary-container": "#8a4cfc",
+                "tertiary-fixed-dim": "#ffb95f",
+                "tertiary-container": "#996100",
+                "surface-tint": "#0053db",
+                "secondary-fixed-dim": "#d2bbff",
+                "primary-fixed": "#dbe1ff",
+                "on-primary-fixed": "#00174b",
+                "on-surface": "#0b1c30",
+                "primary": "#004ac6",
+                "surface-bright": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "tertiary-fixed": "#ffddb8",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-primary-container": "#eeefff",
+                "error-container": "#ffdad6",
+                "secondary-fixed": "#eaddff",
+                "on-primary": "#ffffff",
+                "outline": "#737686",
+                "on-error": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "error": "#ba1a1a",
+                "tertiary": "#784b00",
+                "on-secondary-fixed": "#25005a",
+                "primary-fixed-dim": "#b4c5ff",
+                "on-secondary-fixed-variant": "#5a00c6",
+                "surface-container-highest": "#d3e4fe"
+              },
+              "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "base": "4px",
+                "lg": "40px",
+                "gutter": "24px",
+                "margin-desktop": "48px",
+                "xs": "8px",
+                "sm": "16px",
+                "xl": "64px",
+                "md": "24px",
+                "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                "label-md": ["Montserrat"],
+                "headline-md": ["Montserrat"],
+                "body-md": ["Montserrat"],
+                "body-lg": ["Montserrat"],
+                "label-sm": ["Montserrat"],
+                "headline-xl": ["Montserrat"],
+                "headline-xl-mobile": ["Montserrat"],
+                "headline-lg": ["Montserrat"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Montserrat', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ambient-glow {
+            box-shadow: 0px 20px 30px 0px rgba(0, 74, 198, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-72 flex flex-col p-md bg-surface-container-low shadow-sm z-[60] transition-transform duration-300 mobile-hidden lg:translate-x-0 -translate-x-full" id="sidebar"><div class="flex items-center justify-between lg:justify-start gap-4 mb-xl px-2"><div class="flex items-center gap-4"><img alt="Sistema CUP FICCT Logo" class="w-12 h-12 object-contain rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhsiZDTDor_AH6MCeDBVwH3d8N9KPWggx7C4VQhPAbFcFDEjVayjX7jImF_zVHORf6_xQsSbWmSNJreSqBf7qZ4pqdHtw_j8MpMCs1AldJOaIUA1NzUrzlQVNvu86QFzVOuV2KfLBeTqi9LuFPVTOTnMKQ_Y-cuDv05UBg97h9LeMmS-h_nfVrt8X5QD4Xo5wWbYt5mYjafni8r0JPSry-3mzvELZ4WviIs7-KQzmmi6c61YfsNdZy84hPD2QKyVe7IzPi0VYomAYZ"/><div><h1 class="font-headline-md text-headline-md font-bold text-primary truncate">CUP FICCT</h1><p class="font-label-sm text-label-sm text-on-surface-variant">Admin Dashboard</p></div></div><button class="lg:hidden p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full" onclick="document.getElementById('sidebar').classList.add('-translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><div class="flex-1 flex flex-col gap-2 overflow-y-auto"><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">dashboard</span>Panel Principal</a><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">group</span>Gestión de usuarios</a><a class="flex items-center gap-3 px-4 py-3 rounded-full bg-primary-container text-on-primary-container transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">group</span>Gestión de grupos</a><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">person_add</span>Gestión de postulantes</a><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">quiz</span>Exámenes y notas</a><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">assessment</span>Reportes</a><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">rule</span>Asistencias</a></div><div class="mt-auto flex flex-col gap-2 pt-4 border-t border-outline-variant/30"><a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined">logout</span>Cerrar sesión</a></div></nav>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col min-h-screen lg:ml-72">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-20 px-4 md:px-xl w-full bg-surface-bright z-40 sticky top-0 shadow-sm md:shadow-none"><button class="lg:hidden p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full active:scale-95 transition-all" onclick="document.getElementById('sidebar').classList.remove('mobile-hidden'); document.getElementById('sidebar').classList.remove('-translate-x-full');"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-4"><div class="relative w-full max-w-xs md:max-w-96 hidden sm:block"><span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span><input class="w-full pl-12 pr-4 py-2.5 bg-surface-container-low border border-outline-variant/50 rounded-full focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface" placeholder="Buscar..." type="text"/></div></div><div class="flex items-center gap-4"><div class="hidden md:flex flex-col items-end"><span class="font-label-md text-label-md text-on-surface">Administrador</span><span class="font-label-sm text-label-sm text-on-surface-variant">CUP Portal</span></div><div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30"><img alt="Admin Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsDTkjz64POMZiQ5RXqsxUQrCUtmcyuexdx1FcdalZHu4Oj2kwOvjyS4d1AlRl4SAyUB2Fn5fYZOS2bSCdlDBG3v8Rex6PtFuGaro0irsbx3gMYYPWxA0loEvqhfgnIL__o-UmaZk2B5NL6n2ZATow7439bTDnCxmCYCKcihPZvj-uHFnS7FTv9CUMuyEOCfJrGENzc2fGvV94S7a8b_Hymw8494nFFGZ6-1kCHO0yvYNsMqzCzIk6Bqh3H3Dm-0n4oznDwgcqmzVS"/></div></div></header>
+<!-- Page Content -->
+<div class="p-lg">
+<!-- Header Section -->
+<section class="mb-xl">
+<h2 class="font-headline-xl text-headline-xl text-on-background mb-xs">Gestión de Grupos</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Administración de horarios, aulas y asignación de estudiantes por grupo para el ciclo académico actual.</p>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl sm:grid-cols-2">
+<div class="bg-surface-container-lowest p-md rounded-lg ambient-glow flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200 cursor-default">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-xs rounded-full">group_work</span>
+<span class="text-label-sm text-primary bg-primary/10 px-xs py-[2px] rounded-full">+3 este mes</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Total Grupos</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">24</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg ambient-glow flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200 cursor-default border-l-4 border-error">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-error bg-error-container p-xs rounded-full">person_off</span>
+<span class="text-label-sm text-error bg-error/10 px-xs py-[2px] rounded-full">Atención</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Grupos sin Docente</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">2</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg ambient-glow flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200 cursor-default">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-xs rounded-full">groups_3</span>
+<span class="text-label-sm text-secondary bg-secondary/10 px-xs py-[2px] rounded-full">Estable</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Promedio Estudiantes</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">32</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg ambient-glow flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200 cursor-default">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-xs rounded-full">meeting_room</span>
+<span class="text-label-sm text-tertiary bg-tertiary/10 px-xs py-[2px] rounded-full">75% Capacidad</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Aulas Ocupadas</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">18</p>
+</div>
+</div>
+</section>
+<!-- Table and Filters Container -->
+<section class="bg-surface-container-lowest rounded-xl ambient-glow overflow-hidden">
+<!-- Filters Bar -->
+<div class="flex flex-col md:flex-row justify-between items-center p-md border-b border-outline-variant gap-md items-start">
+<div class="flex bg-surface-container-low p-xs rounded-full w-fit">
+<button class="px-md py-xs rounded-full font-label-md text-on-primary-container bg-primary-container shadow-sm transition-all">Todos</button>
+<button class="px-md py-xs rounded-full font-label-md text-on-surface-variant hover:bg-surface-container-high transition-all">Mañana</button>
+<button class="px-md py-xs rounded-full font-label-md text-on-surface-variant hover:bg-surface-container-high transition-all">Tarde</button>
+<button class="px-md py-xs rounded-full font-label-md text-on-surface-variant hover:bg-surface-container-high transition-all">Noche</button>
+</div>
+<div class="flex gap-sm w-full">
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface-variant font-label-md rounded-full hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Más Filtros
+                        </button>
+<button class="flex items-center gap-xs px-lg py-sm bg-primary text-on-primary font-label-md rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all flex-1">
+<span class="material-symbols-outlined">add</span>
+                            Nuevo Grupo
+                        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto pb-4">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-md py-md font-label-md text-on-surface-variant">ID Grupo</th>
+<th class="px-md py-md font-label-md text-on-surface-variant">Materia</th>
+<th class="px-md py-md font-label-md text-on-surface-variant">Docente</th>
+<th class="px-md py-md font-label-md text-on-surface-variant">Aula</th>
+<th class="px-md py-md font-label-md text-on-surface-variant">Horario</th>
+<th class="px-md py-md font-label-md text-on-surface-variant">Cupos</th>
+<th class="px-md py-md font-label-md text-on-surface-variant text-center">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group" style="transform: translateY(0px); box-shadow: none;">
+<td class="px-md py-md font-label-md text-primary font-bold">GRP-201</td>
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Arquitectura de Computadoras</span>
+<span class="text-label-sm text-outline">SIS-321</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">RM</div>
+<span class="font-body-md text-on-surface">Ricardo Mendoza</span>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-on-surface">Lab-402</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-on-surface-variant">Lu-Mi-Vi 07:00-08:30</span>
+</td>
+<td class="px-md py-md">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between mb-xs">
+<span class="text-label-sm text-on-surface-variant">35/40</span>
+<span class="text-label-sm text-primary font-bold">87%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 87%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<div class="flex justify-center gap-base">
+<button class="p-xs text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-xs text-on-surface-variant hover:text-secondary hover:bg-secondary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error hover:bg-error/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group" style="transform: translateY(0px); box-shadow: none;">
+<td class="px-md py-md font-label-md text-primary font-bold">GRP-205</td>
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Estructuras de Datos II</span>
+<span class="text-label-sm text-outline">INF-210</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-error font-bold text-xs"><span class="material-symbols-outlined text-xs">warning</span></div>
+<span class="font-body-md text-error italic">Sin asignar</span>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-on-surface">A-212</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-on-surface-variant">Ma-Ju 14:00-16:00</span>
+</td>
+<td class="px-md py-md">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between mb-xs">
+<span class="text-label-sm text-on-surface-variant">28/45</span>
+<span class="text-label-sm text-on-surface-variant font-bold">62%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 62%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<div class="flex justify-center gap-base">
+<button class="p-xs text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-xs text-on-surface-variant hover:text-secondary hover:bg-secondary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error hover:bg-error/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-label-md text-primary font-bold">GRP-210</td>
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Cálculo Diferencial</span>
+<span class="text-label-sm text-outline">MAT-101</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">EL</div>
+<span class="font-body-md text-on-surface">Elena López</span>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-on-surface">A-101</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-on-surface-variant">Lu-Mi-Vi 18:30-20:00</span>
+</td>
+<td class="px-md py-md">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between mb-xs">
+<span class="text-label-sm text-on-surface-variant">42/42</span>
+<span class="text-label-sm text-error font-bold">100%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<div class="flex justify-center gap-base">
+<button class="p-xs text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-xs text-on-surface-variant hover:text-secondary hover:bg-secondary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error hover:bg-error/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md font-label-md text-primary font-bold">GRP-218</td>
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Programación I</span>
+<span class="text-label-sm text-outline">INF-110</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">JP</div>
+<span class="font-body-md text-on-surface">Jorge Pérez</span>
+</div>
+</td>
+<td class="px-md py-md font-body-md text-on-surface">Lab-201</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-on-surface-variant">Ma-Ju 07:00-09:00</span>
+</td>
+<td class="px-md py-md">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between mb-xs">
+<span class="text-label-sm text-on-surface-variant">12/30</span>
+<span class="text-label-sm text-on-surface-variant font-bold">40%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<div class="flex justify-center gap-base">
+<button class="p-xs text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-xs text-on-surface-variant hover:text-secondary hover:bg-secondary/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error hover:bg-error/10 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex justify-between items-center p-md bg-surface-container-low/30">
+<p class="text-label-sm text-on-surface-variant">Mostrando 1-4 de 24 grupos</p>
+<div class="flex items-center gap-xs">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container-high transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container-high transition-all">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Decor -->
+</main>
+<script>
+        // Micro-interaction for table rows hover lift
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateY(-1px)';
+                row.style.boxShadow = '0 4px 6px -1px rgb(0 0 0 / 0.1)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateY(0)';
+                row.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,107 @@
+# Archivos de configuración y variables de entorno
+.env
+.env.backup
+.env.production
+.env.local
+.env.*.local
+
+# Archivos de log y cache
+*.log
+logs/
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+
+# Directorios de IDEs y editores
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+/.vs
+.sublime-workspace
+.vscode-test/
+
+# Node y frontend
+/node_modules
+/public/build
+/public/hot
+
+# Laravel específico
+/vendor
+/bootstrap/cache/*
+/storage/*.key
+/storage/pail
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/views/*
+/storage/framework/sessions/*
+!/storage/logs/.gitkeep
+!/storage/framework/cache/.gitkeep
+!/storage/framework/views/.gitkeep
+!/storage/framework/sessions/.gitkeep
+
+# Archivos de configuración privados
+/auth.json
+composer.lock
+package-lock.json
+yarn.lock
+
+# Sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Vagrant y Homestead
+Homestead.json
+Homestead.yaml
+vagrant/
+.vagrant/
+
+# IDE y herramientas de desarrollo
+.editorconfig.local
+.php_cs.cache
+.phpstan.cache
+.phan.php
+
+# Archivos de testing y cobertura
+/coverage
+.phpunit.result.cache
+.phpunit.cache/
+
+# Archivos de base de datos
+*.sqlite
+*.sqlite3
+*.db
+database.db
+
+# Archivos sensibles y credenciales
+/storage/app/private/*
+!/storage/app/private/.gitkeep
+.stripe-webhook-key
+**/keys/**
+**/secrets/**
+
+# Archivos temporales del sistema
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.#*
+
+# Direcciones IP y archivos de configuración local
+.env.testing
+*.pem
+*.key
+*.pub
+
+# Archivos compilados
+dist/
+build/
+*.min.js
+*.min.css

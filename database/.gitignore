@@ -1,0 +1,14 @@
+# Archivos de base de datos
+*.sqlite*
+*.db
+*.sqlite
+*.sqlite3
+database.db
+
+# Archivos de backup de base de datos
+*.sql
+*.sql.bak
+*.sql.gz
+
+# Logs de migraciones
+*.log

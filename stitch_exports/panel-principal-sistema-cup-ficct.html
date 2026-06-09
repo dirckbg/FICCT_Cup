@@ -1,0 +1,462 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title class="">CUP FICCT - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-container": "#996100",
+                    "on-surface": "#0b1c30",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#213145",
+                    "surface-container": "#e5eeff",
+                    "secondary": "#712ae2",
+                    "on-tertiary-fixed": "#2a1700",
+                    "primary-fixed": "#dbe1ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#eeefff",
+                    "surface": "#f8f9ff",
+                    "primary-container": "#2563eb",
+                    "on-surface-variant": "#434655",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#784b00",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-bright": "#f8f9ff",
+                    "outline": "#737686",
+                    "on-secondary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "background": "#f8f9ff",
+                    "on-tertiary-container": "#ffeedd",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-variant": "#d3e4fe",
+                    "surface-tint": "#0053db",
+                    "secondary-container": "#8a4cfc",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary": "#004ac6",
+                    "on-background": "#0b1c30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "margin-mobile": "16px",
+                    "lg": "40px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "base": "4px",
+                    "gutter": "24px",
+                    "xs": "8px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "headline-xl": [
+                            "Montserrat"
+                    ],
+                    "body-lg": [
+                            "Montserrat"
+                    ],
+                    "headline-xl-mobile": [
+                            "Montserrat"
+                    ],
+                    "headline-md": [
+                            "Montserrat"
+                    ],
+                    "body-md": [
+                            "Montserrat"
+                    ],
+                    "label-md": [
+                            "Montserrat"
+                    ],
+                    "headline-lg": [
+                            "Montserrat"
+                    ],
+                    "label-sm": [
+                            "Montserrat"
+                    ]
+            },
+            "fontSize": {
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .ambient-glow {
+            box-shadow: 0 4px 24px -4px rgba(0, 74, 198, 0.08);
+        }
+        .ambient-glow:hover {
+            box-shadow: 0 8px 32px -4px rgba(0, 74, 198, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-72 flex flex-col p-md bg-surface-container-low shadow-sm z-50">
+<div class="flex items-center gap-4 mb-xl px-2">
+<img alt="Sistema CUP FICCT Logo" class="w-12 h-12 object-contain rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvAFINEJ6j017Mxy0zlrgyQN-_haMmXIu5pp1Ao-Oe8oHHWS_HhIlChsw8z_wQThpYEALCV4AVR7VCvjw58LOR23Uwz32N-8EI9XcZpM4hLu4VmIrqfenfo1wNDKb8YjXH5RYMoNz0zjD545E8yNE_KhFlS04Cg8OevwoB2mhpPQYzTFbJvdHmrxTE5phkFOhSLt05P9J0rmgPPXLZHF9GC6Ithx7qyEv25Z74mXJvgN-Vot8HP1mov75qN8geB5MIH5FOr4vtyTx5">
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary truncate">CUP FICCT</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Admin Dashboard</p>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-6 rounded-full font-label-md text-label-md mb-8 hover:scale-[1.02] hover:shadow-md transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">add</span>
+            Nuevo Proceso
+        </button>
+<div class="flex-1 flex flex-col gap-2">
+<!-- Active State: No exact match in prompt for generic dashboard, assuming 'Gestión de usuarios' isn't explicitly active, but we need one. Let's make the first one active as a fallback or none. Let's make none active to let the canvas be focus. Wait, active state logic requires one if it matches. Let's assume this is the main dashboard, which isn't in tabs. We'll leave all inactive for the generic overview. -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="usuarios.php">
+<span class="material-symbols-outlined">group</span>
+                Gestión de usuarios
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="postulantes.php">
+<span class="material-symbols-outlined">person_add</span>
+                Gestión de postulantes
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">quiz</span>
+                Exámenes y notas
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                Reportes
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-2 pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Configuración
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="logout.php">
+<span class="material-symbols-outlined">logout</span>
+                Cerrar sesión
+            </a>
+</div>
+</nav>
+<!-- Main Content Area Wrapper -->
+<div class="ml-72 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-20 px-xl w-full bg-surface-bright z-40 sticky top-0">
+<!-- Search Bar (on_left) -->
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-2.5 bg-surface-container-low border border-outline-variant/50 rounded-full focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface" placeholder="Buscar..." type="text">
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-bright"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="flex items-center gap-3 ml-4 pl-4 border-l border-outline-variant/30">
+<img alt="User Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A small, circular profile picture of an administrator in a professional, modern educational setting. Soft lighting, clean corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOUUcE16yIj2V39GJ3QlWbX1XZBN9DFe351G6lMFES0H_z2zfXqxAYLj8mXIK0LbEMwBpDy20wDf6nYkDB0lNmhg9JZ15iFGuW7GQXVHLhXMGZyg1vnydGB1EC8XZFI2fibosCp9FCyhgSh_Vl5rexQITJ8SWKvLsb8BwdBvXh3HuXsUtxbh_IBzNOstRlvy-bZ0gmjHTHxrD0EJdqBdBpKkQLkhLYYFfJb5jOELvsufLOvQFadILR4ruxRLYk265WLhOEbEcdUhep">
+<div class="flex flex-col hidden sm:flex">
+<span class="font-label-md text-label-md text-on-surface"><!--?php echo $nombreUsuario; ?--></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Administrador</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-xl overflow-y-auto">
+<!-- Welcome Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">Bienvenido al Sistema de Admisión Universitaria CUP</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Hola, <!--?php echo $nombreUsuario; ?-->. Aquí tienes un resumen de la actividad reciente.</p>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Indicators Section (Bento style) -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-gutter mb-xl">
+<!-- Indicator 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-glow flex flex-col justify-between h-32 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Postulantes</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">groups</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">1,250</span>
+</div>
+<!-- Indicator 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-glow flex flex-col justify-between h-32 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Aprobados</span>
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">800</span>
+</div>
+<!-- Indicator 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-glow flex flex-col justify-between h-32 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Reprobados</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: &quot;FILL&quot; 1;">cancel</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">400</span>
+</div>
+<!-- Indicator 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-glow flex flex-col justify-between h-32 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Grupos Habilitados</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: &quot;FILL&quot; 1;">view_module</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">25</span>
+</div>
+<!-- Indicator 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-glow flex flex-col justify-between h-32 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Docentes</span>
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: &quot;FILL&quot; 1;">school</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">45</span>
+</div>
+<!-- Indicator 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-glow flex flex-col justify-between h-32 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Usuarios Activos</span>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: &quot;FILL&quot; 1;">admin_panel_settings</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">12</span>
+</div>
+</div>
+<!-- Main Columns -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-xl">
+<!-- Quick Access Section -->
+<section class="bg-surface-container-lowest rounded-xl p-8 ambient-glow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Accesos Rápidos</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high hover:scale-[1.02] transition-all text-on-surface-variant group">
+<span class="material-symbols-outlined text-4xl mb-3 group-hover:text-primary transition-colors">person_add</span>
+<span class="font-label-md text-label-md text-center">Registrar postulante</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high hover:scale-[1.02] transition-all text-on-surface-variant group">
+<span class="material-symbols-outlined text-4xl mb-3 group-hover:text-primary transition-colors">search</span>
+<span class="font-label-md text-label-md text-center">Buscar postulante</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high hover:scale-[1.02] transition-all text-on-surface-variant group">
+<span class="material-symbols-outlined text-4xl mb-3 group-hover:text-primary transition-colors">manage_accounts</span>
+<span class="font-label-md text-label-md text-center">Gestionar usuarios</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high hover:scale-[1.02] transition-all text-on-surface-variant group">
+<span class="material-symbols-outlined text-4xl mb-3 group-hover:text-primary transition-colors">grading</span>
+<span class="font-label-md text-label-md text-center">Registrar notas</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high hover:scale-[1.02] transition-all text-on-surface-variant group">
+<span class="material-symbols-outlined text-4xl mb-3 group-hover:text-primary transition-colors">analytics</span>
+<span class="font-label-md text-label-md text-center">Ver reportes</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high hover:scale-[1.02] transition-all text-on-surface-variant group">
+<span class="material-symbols-outlined text-4xl mb-3 group-hover:text-primary transition-colors">dataset</span>
+<span class="font-label-md text-label-md text-center">Asignar grupos</span>
+</button>
+</div>
+</section>
+<!-- Recent Activity Section -->
+<section class="bg-surface-container-lowest rounded-xl p-8 ambient-glow">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Actividad Reciente</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">Ver todo</button>
+</div>
+<div class="overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Acción</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Usuario</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">person_add</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Nuevo postulante registrado</span>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Admin Juan</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Hace 10 min</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Usuario actualizado</span>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Admin Maria</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Hace 45 min</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">edit_document</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Postulante modificado</span>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Admin Carlos</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Hace 2 horas</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">analytics</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Reporte generado</span>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Sistema</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Hoy 08:00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">group_add</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Grupo creado</span>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Admin Elena</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Ayer 16:30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Side Column -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-xl">
+<!-- Process Status Card -->
+<section class="bg-primary text-on-primary rounded-xl p-8 ambient-glow relative overflow-hidden isolate">
+<!-- Decorative bg -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl -z-10"></div>
+<div class="absolute -left-10 -bottom-10 w-32 h-32 bg-secondary/30 rounded-full blur-xl -z-10"></div>
+<h3 class="font-headline-md text-headline-md mb-2">Estado del Proceso</h3>
+<p class="font-body-lg text-body-lg text-on-primary/90 mb-8">Gestión académica 1-2026</p>
+<div class="mb-6 flex justify-between items-end">
+<span class="font-label-md text-label-md bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm">En curso</span>
+<span class="font-headline-md text-headline-md font-bold">65%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-white/20 rounded-full h-3 mb-6">
+<div class="bg-white h-3 rounded-full" style="width: 65%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-primary/80">Faltan 15 días para el cierre de inscripciones.</p>
+</section>
+<!-- Contextual Help / Info -->
+<section class="bg-surface-container-lowest rounded-xl p-6 ambient-glow border border-outline-variant/20">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-secondary-fixed rounded-lg text-on-secondary-fixed">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Consejo del sistema</h4>
+<p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">Recuerde validar los documentos de los postulantes antes de generar los reportes finales para evitar inconsistencias en el sistema académico.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>

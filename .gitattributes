@@ -1,0 +1,74 @@
+# Configuración de línea de fin
+* text=auto eol=lf
+
+# Archivos de documentación
+*.md diff=markdown
+*.mdx diff=markdown
+README.md diff=markdown
+CHANGELOG.md diff=markdown export-ignore
+LICENSE export-ignore
+
+# Archivos PHP y plantillas
+*.php diff=php
+*.blade.php diff=html
+
+# Archivos de estilos y frontend
+*.css diff=css
+*.scss diff=css
+*.sass diff=css
+*.less diff=css
+*.html diff=html
+*.vue diff=html
+*.jsx diff=html
+*.tsx diff=html
+
+# Archivos de configuración
+*.json diff=json
+*.xml diff=xml
+*.yaml diff=text
+*.yml diff=text
+*.toml diff=text
+*.ini diff=text
+*.conf diff=text
+.editorconfig diff=text
+.env diff=text
+
+# Archivos de scripts
+*.ps1 diff=text
+*.sh diff=text
+*.bash diff=text
+.gitignore diff=text
+.gitattributes diff=text
+
+# Archivos binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mov binary
+*.mp4 binary
+*.mp3 binary
+*.gz binary
+*.zip binary
+*.7z binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# Archivos de testing
+phpunit.xml diff=xml export-ignore
+.phpunit.result.cache export-ignore
+coverage/ export-ignore
+
+# Directorios y archivos a exportar
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.editorconfig export-ignore
+/.vscode export-ignore
+/tests export-ignore
+.styleci.yml export-ignore
+.prettierrc export-ignore
+.eslintrc export-ignore
