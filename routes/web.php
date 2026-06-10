@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DatabaseSchemaController;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\NotaController;
 use App\Http\Controllers\PostulanteController;
@@ -41,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/docente', [DashboardController::class, 'docente'])->name('dashboard.docente');
     Route::get('/dashboard/postulante', [DashboardController::class, 'postulante'])->name('dashboard.postulante');
     Route::get('/dashboard/autoridad', [DashboardController::class, 'autoridad'])->name('dashboard.autoridad');
+    Route::get('/esquema-base-datos', [DatabaseSchemaController::class, 'index'])->name('database.schema');
 
     Route::get('/postulantes/exportar/reporte', [PostulanteController::class, 'export'])->name('postulantes.export');
     Route::resource('postulantes', PostulanteController::class);

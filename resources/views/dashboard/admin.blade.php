@@ -165,6 +165,10 @@
             <span class="material-symbols-outlined">assessment</span>
             Reportes
         </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="{{ route('database.schema') }}">
+            <span class="material-symbols-outlined">database</span>
+            Esquema de base de datos
+        </a>
         <a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
             <span class="material-symbols-outlined">support_agent</span>
             Asistencia

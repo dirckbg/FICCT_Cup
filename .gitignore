@@ -26,6 +26,7 @@ logs/
 /node_modules
 /public/build
 /public/hot
+/.codex-stitch-tmp
 
 # Laravel específico
 /vendor
@@ -43,8 +44,6 @@ logs/
 
 # Archivos de configuración privados
 /auth.json
-composer.lock
-package-lock.json
 yarn.lock
 
 # Sistema operativo

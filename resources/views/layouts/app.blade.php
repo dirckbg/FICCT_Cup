@@ -61,6 +61,11 @@
                         <i class="fas fa-file-invoice"></i> Reportes Generales
                     </a>
                 </li>
+                <li class="menu-item">
+                    <a href="{{ route('database.schema') }}" class="menu-link {{ Request::is('esquema-base-datos') ? 'active' : '' }}">
+                        <i class="fas fa-database"></i> Esquema de Base de Datos
+                    </a>
+                </li>
             @elseif($role === 'Asistente Academico')
                 <li class="menu-item">
                     <a href="{{ url('/dashboard/asistente') }}" class="menu-link {{ Request::is('dashboard/asistente') ? 'active' : '' }}">
